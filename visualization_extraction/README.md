@@ -4,6 +4,14 @@ Turn one calculation result into the tables, plots and labels of an existing Plo
 
 **[Start the conversion](PROMPT.md)** · **[Open the independent review](REVIEW.md)** · [Read the implementation guide](RENDERING.md) · [Try the example](example/README.md)
 
+## Start here
+
+Open `visualization_extraction/` as the working directory for both the agent and the reviewer. All relative paths below start here. From the top of the checkout, run `cd visualization_extraction` once.
+
+- **Try it first.** [Run the weekly orders app](example/README.md) with synthetic data. Compare the original and the extracted versions before supplying your own files.
+- **Bring your own engine.** Provide the original callback and the calculation function under [input/](input/). The engine can come from any source.
+- **Continue from calculation extraction.** Copy the original callback into `input/original/` and the reviewed engine and adapter into `input/extracted/`. Put sanitized reference runs and approved field mappings under `input/evidence/`. Keep the two `callbacks.py` files separate.
+
 ## What you get
 
 Your calculation callback writes one JSON-compatible snapshot to a `dcc.Store`. Each generated callback has that store's `data` as its sole Input. There is one independently testable function for every original component property. Keep the original IDs and layout.
@@ -51,7 +59,7 @@ Git ignores application files in these folders and the default `output/` and `re
 
 ## 2. Run the conversion session
 
-1. Open a coding agent in the repository root. Read [PROMPT.md](PROMPT.md) and paste its **first block**. Edit settings in your message. If the defaults match, leave them alone. Identify the target if the source contains several callbacks.
+1. Open a coding agent in `visualization_extraction/`, next to `RENDERING.md`. Read [PROMPT.md](PROMPT.md) and paste its **first block**. Edit settings in your message. If the defaults match, leave them alone. Identify the target if the source contains several callbacks.
 2. Check the producer format, rendering architecture, property order, data sources, alert actions, payload size and integration risks. Review every omission. Resolve questions or explicitly approve a limited scope.
 3. Paste the **approval block** from the same file. The agent generates code and tests under the agreed output directory. It leaves the original application untouched.
 4. Save the neutral handoff with the agreed decisions for the reviewer. You can keep it locally under `input/evidence/`.

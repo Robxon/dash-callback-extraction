@@ -53,7 +53,7 @@ The [store contract](STORE_CONTRACT.md) supports existing flat results and optio
 | [input/extracted/](input/extracted/) | **Required.** Your extracted calculation function, normally `engine.py`. Optionally include the new callback that calls it, its dependencies, schema, field mapping and usage examples. |
 | [input/evidence/](input/evidence/) | Optional but valuable. Sanitized snapshots paired with original outputs for the same runs, controls, trigger information, prior UI state, dependency versions or screenshots. |
 
-Keep both versions of `callbacks.py` in their respective folders. Preserve package structure. Different names and paths work too. A JSON sample helps the agent understand values, but a single sample cannot establish conditional behavior. Give the agent access to the project’s private environment if it should run with the real helpers.
+If you supply both versions of `callbacks.py`, keep them in their respective folders. Preserve package structure. Different names and paths work too. A JSON sample helps the agent understand values, but a single sample cannot establish conditional behavior. Give the agent access to the project’s private environment if it should run with the real helpers.
 
 Git ignores application files in these folders and the default `output/` and `review/` directories. Check `git status` before publishing. Custom directories and previously tracked files may still be public. Never commit secrets, proprietary code or user data. Remote sessions cannot see ignored local files unless you provide them privately.
 
@@ -61,7 +61,7 @@ Git ignores application files in these folders and the default `output/` and `re
 
 1. Open a coding agent in `visualization_extraction/`, next to `RENDERING.md`. Read [PROMPT.md](PROMPT.md) and paste its **first block**. Edit settings in your message. If the defaults match, leave them alone. Identify the target if the source contains several callbacks.
 2. Check the producer format, rendering architecture, property order, data sources, alert actions, payload size and integration risks. Review every omission. Resolve questions or explicitly approve a limited scope.
-3. Paste the **approval block** from the same file. The agent generates code and tests under the agreed output directory. It leaves the original application untouched.
+3. Paste the **approval block** from the same file. If you have no producer or captured producer output, list the missing integration checks under `Approved exceptions and exclusions` before sending it. Test the readers with representative snapshots and mark live publication as unverified. The agent generates code and tests under the agreed output directory. It leaves the original application untouched.
 4. Save the neutral handoff with the agreed decisions for the reviewer. You can keep it locally under `input/evidence/`.
 
 ## 3. Start an independent review

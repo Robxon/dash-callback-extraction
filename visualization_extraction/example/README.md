@@ -64,11 +64,11 @@ python -m playwright install --only-shell chromium
 python example/browser_check.py review/example/browser.json
 ```
 
-Choose a new JSON path on repeat runs. This script runs three isolated localhost apps for the versioned demo. It compares visible table values, chart text, totals and alerts. It logs callback request counts, uploaded body bytes and time until the expected label and alert appear. It deliberately slows and drops responses to show how the separate and grouped displays recover. A dropped response creates a deliberate network error. These local samples illustrate behavior and do not establish production latency limits.
+Choose a new JSON path on repeat runs. This script runs three isolated localhost apps for the versioned demo. It compares visible table values, chart text, totals and alerts. It logs callback request counts, request body sizes and the time until the expected label and alert appear with text on the chart. The script compares the settled views later. This timing alone cannot tell you when the entire view was correct. It deliberately slows and drops responses to show how the separate and grouped displays recover. A dropped response creates a deliberate network error. These local samples illustrate behavior and do not establish production latency limits.
 
 ## Follow one result
 
-[original.py](original.py) calculates weekly orders and returns four original UI properties. [producer.py](producer.py) provides the already extracted calculation and a callback that writes `results-store.data`. For two weeks with no additional deliveries the store contains this snapshot.
+[original.py](original.py) calculates weekly orders and returns four original UI properties. [producer.py](producer.py) provides the already extracted calculation and a callback that writes `results-store.data`. For two weeks with no additional deliveries, the flat store contains the snapshot below. With `--events`, a successful publication carries the same snapshot in `results` alongside status, metadata and a revision ID.
 
 ```json
 {
@@ -77,14 +77,15 @@ Choose a new JSON path on repeat runs. This script runs three isolated localhost
 }
 ```
 
-[render_callbacks.py](render_callbacks.py) contains four property functions and the alert handling for versioned events. [app.py](app.py) selects one registration strategy. [charts.py](charts.py) is the original chart builder used by both versions.
+[render_callbacks.py](render_callbacks.py) contains four functions for the table, chart and label. In `--events` mode, both registration strategies also use `render_alert` to display a validation message or clear it after a successful calculation. [app.py](app.py) selects one registration strategy. [charts.py](charts.py) is the original chart builder used by both versions.
 
 | Original property | Reader | How it uses the snapshot |
 | --- | --- | --- |
-| `orders-table.data` | `render_rows` | Place pickup, delivery and stored weekly totals in rows with IDs `w1` through `wN`. |
+| `orders-table.data` | `render_rows` | Build three rows for pickup, delivery and totals. Use column IDs `w1` through `wN` for the weekly values. |
 | `orders-table.columns` | `render_columns` | Rebuild text and numeric column descriptors using `W1.weeks`. Preserve the distinction between `W2` and `w2`. |
 | `orders-plot.figure` | `render_figure` | Recreate ordered records and call the original `orders_chart` helper. |
 | `total.children` | `render_label` | Apply the original thousands separator and suffix to `W1.run_total`. |
+| `error.children` (events only) | `render_alert` | Read the validated event status and message. Keep the existing alert on startup. |
 
 Only the producer calculates totals. The readers rely on its guarantee of complete, contiguous weeks. They leave the initial layout untouched until a snapshot exists. In flat mode, an invalid control value causes the original to retain all four properties and the producer to retain its store. This behavior would be insufficient if the original also displayed a new validation message.
 

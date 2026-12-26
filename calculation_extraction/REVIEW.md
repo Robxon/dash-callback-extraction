@@ -67,7 +67,7 @@ report, reusable checks, smallest failing examples and report path.
 
 ## Reviewer procedure
 
-This is a review task. Use sections 5 and 7 of the [extraction guide](Dash-Callback-Extraction-v3.md) as supporting test criteria. Do not begin another extraction. Use paths relative to the repository root unless supplied otherwise. Ask promptly when the target is unclear or a decision blocks work. Continue independent checks while awaiting an answer.
+This is a review task. Use sections 5 and 7 of the [extraction guide](Dash-Callback-Extraction-v3.md) as supporting test criteria. Do not begin another extraction. Use paths relative to `calculation_extraction/`, the directory containing this review, unless supplied otherwise. Ask promptly when the target is unclear or a decision blocks work. Continue independent checks while awaiting an answer.
 
 ### Throughout the review, track every doubt
 

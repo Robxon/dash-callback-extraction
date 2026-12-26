@@ -1,0 +1,16 @@
+# Local application material accidentally placed beside the workflows.
+# Each workflow also has its own rules and tracked input placeholders.
+/input/
+/output/
+/review/
+/brief.md
+
+# Local environments and developer settings at the repository root.
+/.venv/
+/venv/
+/.env
+/.env.*
+/.pytest_cache/
+/__pycache__/
+/.vscode/
+/.idea/

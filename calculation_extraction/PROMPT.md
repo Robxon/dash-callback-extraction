@@ -169,6 +169,6 @@ Open [REVIEW.md](REVIEW.md) and paste its prompt into a **fresh session** with a
 - Use `events-v1` when the owner approves a versioned store. Set `Revision ID = on` for a fresh identifier on each publication. Leave it off to omit the key. Neither option changes the standalone return value. See [STORE_CONTRACT.md](STORE_CONTRACT.md).
 
 - For a method or a nested callback, give its qualified name and a distinctive component ID.
-- For multiple apps, choose a separate folder per run, such as `input/booking/` and `output/booking/`. Update the **callback file** path too. All paths are relative to the repository root.
+- For multiple apps, choose a separate folder per run, such as `input/booking/` and `output/booking/`. Update the **callback file** path too. Resolve relative paths from `calculation_extraction/`, the directory containing this prompt.
 - To permit additional agents, replace the session budget with the approved model/effort pairs, maximum total and simultaneous launches, any other limits and whether each launch needs approval.
 - To save a private brief, copy this template into `input/brief.md` locally. Tell the agent to read the completed brief and the [guide](Dash-Callback-Extraction-v3.md). Leave the tracked template generic.

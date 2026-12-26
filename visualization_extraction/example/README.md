@@ -1,12 +1,18 @@
-# Worked example — weekly orders
+# Worked example - weekly orders
 
 This optional example shows one complete conversion. All inputs are synthetic. For a real conversion, follow the [main instructions](../README.md) using your own files. Do not copy the example's field names into an unrelated project.
 
 ## Run locally
 
-Use Python 3.10 or later. From the repository root, create a private environment and run the tests. The example pins Dash 3.4.0 to demonstrate a legacy DataTable. Dash may emit a deprecation warning for this component.
+Use Python 3.10 or later. From the top of the checkout, enter the workflow directory once. Skip this command if you are already in `visualization_extraction/`.
 
-## Select an architecture and store format
+```sh
+cd visualization_extraction
+```
+
+Stay in this directory for all commands below. You should see `RENDERING.md` and `example/`. Use a fresh virtual environment. The example pins Dash 3.4.0 to demonstrate a legacy DataTable. Dash may emit a deprecation warning for this component.
+
+### Select an architecture and store format
 
 | Arguments after `example/app.py` | What runs |
 | --- | --- |
@@ -18,31 +24,39 @@ Use Python 3.10 or later. From the repository root, create a private environment
 
 With `--events`, try Invalid A followed by Invalid B, then restore a valid selection. The original numbers remain on screen while the alert changes. A new success clears it. This optional scenario explicitly includes prior-store State on both reference and producer. [store_contract.py](store_contract.py) validates transport fields. [fields.py](fields.py) validates the application schema. The demo uses an in-memory store and a fresh revision per publication. It assumes no persisted error on a cold page.
 
-**PowerShell**
+### PowerShell
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r example\requirements.txt
 .\.venv\Scripts\python.exe -m unittest discover -s example -v
-.\.venv\Scripts\python.exe example\test_modes.py review\example\property_cases.csv
 .\.venv\Scripts\python.exe example\app.py
 ```
 
-**macOS or Linux**
+### macOS or Linux
 
 ```sh
 python3 -m venv .venv
 .venv/bin/python -m pip install -r example/requirements.txt
 .venv/bin/python -m unittest discover -s example -v
-.venv/bin/python example/test_modes.py review/example/property_cases.csv
 .venv/bin/python example/app.py
 ```
 
-Open the local address printed by Dash. Stop the server with Ctrl+C. Append the flags above to the final command. The optional CSV export creates a new file and refuses to overwrite an existing one. Choose a new path on repeat runs. [test_modes.py](test_modes.py) covers nine events in each of four combinations, with each property independently scored.
+Open the local address printed by Dash. Stop the server with Ctrl+C. Append the flags above to the final command. Compare the default view with `--original` using the same inputs. [Check the UI by hand](#check-the-ui-by-hand) before trying the other modes.
+
+### Optional evidence export
+
+After stopping the server, activate the environment in the same terminal. Use `.\.venv\Scripts\Activate.ps1` in PowerShell or `source .venv/bin/activate` in Bash. Alternatively, replace `python` in the optional commands with the interpreter path from the setup above.
+
+```sh
+python example/test_modes.py review/example/property_cases.csv
+```
+
+The optional CSV export creates a new file and refuses to overwrite an existing one. Choose a new path on repeat runs. [test_modes.py](test_modes.py) covers nine events in each of four combinations, with each property independently scored.
 
 ### Optional browser check
 
-From the repository root, use the same activated virtual environment. Install Playwright and its Chromium shell only for browser tests.
+Stay in `visualization_extraction/` and use the same virtual environment as above. Install Playwright and its Chromium shell only for browser tests.
 
 ```sh
 python -m pip install playwright==1.66.0
@@ -50,7 +64,7 @@ python -m playwright install --only-shell chromium
 python example/browser_check.py review/example/browser.json
 ```
 
-This script runs three isolated localhost apps for the versioned demo. It compares visible table values, chart text, totals and alerts. It logs callback request counts, uploaded body bytes and time until the expected label and alert appear. It deliberately slows and drops responses to show how the separate and grouped displays recover. A dropped response creates a deliberate network error. These local samples illustrate behavior and do not establish production latency limits.
+Choose a new JSON path on repeat runs. This script runs three isolated localhost apps for the versioned demo. It compares visible table values, chart text, totals and alerts. It logs callback request counts, uploaded body bytes and time until the expected label and alert appear. It deliberately slows and drops responses to show how the separate and grouped displays recover. A dropped response creates a deliberate network error. These local samples illustrate behavior and do not establish production latency limits.
 
 ## Follow one result
 
@@ -72,7 +86,7 @@ This script runs three isolated localhost apps for the versioned demo. It compar
 | `orders-plot.figure` | `render_figure` | Recreate ordered records and call the original `orders_chart` helper. |
 | `total.children` | `render_label` | Apply the original thousands separator and suffix to `W1.run_total`. |
 
-Only the producer calculates totals. The readers rely on its guarantee of complete, contiguous weeks. They leave the initial layout untouched until a snapshot exists. An invalid control value causes the original to retain all four properties and the producer to retain its store. This behavior would be insufficient if the original also displayed a new validation message.
+Only the producer calculates totals. The readers rely on its guarantee of complete, contiguous weeks. They leave the initial layout untouched until a snapshot exists. In flat mode, an invalid control value causes the original to retain all four properties and the producer to retain its store. This behavior would be insufficient if the original also displayed a new validation message.
 
 ## Check the UI by hand
 

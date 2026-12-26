@@ -13,7 +13,7 @@ Put the original callback and the calculation function in the folders described 
 | Targets | Default to every original presentation property. To limit scope, list exact `component_id.property` targets and explain omissions. Identify any old auxiliary stores or control outputs that must remain. |
 | Startup and exceptions | Describe the expected initial display, retained or cleared values, errors, filters and resets if you know them. Describe any required atomic updates or latency limits. |
 | Architecture and format | Use `separate` for one callback per property, `grouped` for a single multi-output callback, or `auto` for a proposal. Format follows the producer. See [STORE_CONTRACT.md](STORE_CONTRACT.md). |
-| Destination and registration | Keep the defaults or set a fresh directory, module name and the app's preferred registration convention. Paths are relative to the repo root unless absolute. |
+| Destination and registration | Keep the defaults or set a fresh directory, module name and the app's preferred registration convention. Resolve relative paths from `visualization_extraction/`, the directory containing this prompt. |
 | Session budget | Default is one session. If you want extra agents, state approved model and reasoning-effort pairs, total and simultaneous limits, spending ceiling and whether each launch needs approval. The independent reviewer is a separate chat you start yourself. |
 
 ## First message — plan

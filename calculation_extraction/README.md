@@ -6,6 +6,16 @@ This repository is a **workflow for a coding agent**. You provide a callback, re
 
 **[Copy the extraction prompt](PROMPT.md)** · **[Copy the independent review prompt](REVIEW.md)** · [Read the v3.4 extraction guide](Dash-Callback-Extraction-v3.md) · [Open the input folder](input/)
 
+## Start here
+
+Open `calculation_extraction/` as the working directory for both the agent and the reviewer. All relative paths below start here. From the top of the checkout, run `cd calculation_extraction` once.
+
+| If you want to... | Start with |
+| --- | --- |
+| See how the adapter handles two invalid submissions | [Run the standard-library example](example/README.md) |
+| Extract your own calculation | [Quick start](#quick-start) and [planning prompt](PROMPT.md) |
+| Check a generated engine against its source | [Independent review](REVIEW.md) |
+
 ## Compare the original and extracted code side by side
 
 **If the original callback contains spaghetti code, preserve the spaghetti code.** The agent keeps the original names, order, loops, repeated blocks, comments, intermediate writes and helper calls. New extraction logic is marked in the copied body. Refactoring belongs in a separate task after equivalence has been established.
@@ -21,13 +31,13 @@ The Python function always returns the same flat, column-oriented dictionary. Ch
 | `flat` | Preserve the existing result contract. A skipped write cannot signal a new error to a reader. | `snapshot["May"]["rush_orders"]` |
 | `events-v1` | The UI must see validation messages, retained results, display metadata or distinct repeated events. | `snapshot["results"]["May"]["rush_orders"]` after validating status and payload |
 
-Both use one Store output. Choose `auto` to have the agent inspect your current consumers and propose a mode. Read [the store contract](STORE_CONTRACT.md) before approving a migration. The optional revision is an event ID, with no promise of delivery order. The standalone [reference helper](example/store_contract.py) and [tests](example/test_store_contract.py) use the Python standard library. Run `python -m unittest discover -s example -v` from the repository root.
+Both use one Store output. Choose `auto` to have the agent inspect your current consumers and propose a mode. Read [the store contract](STORE_CONTRACT.md) before approving a migration. The optional revision is an event ID, with no promise of delivery order. The standalone [reference helper](example/store_contract.py) and [tests](example/test_store_contract.py) use the Python standard library. Run `python -m unittest discover -s example -v` from `calculation_extraction/`.
 
 Run `python example/adapter.py` for a standalone [producer example](example/adapter.py) with two rejections and a repair. Its helper module illustrates the wire contract. The example's file layout and damaged-history policy are specific to that demonstration. Choose the policy for your own application during planning.
 
 ## Quick start
 
-1. Download or clone this repository into a local workspace. Use a fresh copy or a separate output directory for each application.
+1. Use a private working copy. Confirm that `PROMPT.md`, `Dash-Callback-Extraction-v3.md` and `input/` are in the current directory. Use a fresh copy or a separate output directory for each application.
 2. Put a **copy** of your callback file at `input/callbacks.py`. That is enough to start. If available, add helper modules, a layout, a dependency file or a sanitized example run. Keep package directories intact.
 3. Open [PROMPT.md](PROMPT.md). Copy the first block into your agent, fill in the callback name and change any defaults you need. If the file contains only one callback, the agent can identify it.
 4. Review the plan. Check the target function, store ID, column names, trigger mapping, previous-state behavior and test cases. Then send the approval prompt in the same file.
@@ -106,6 +116,6 @@ Before accepting the result, check the following.
 - Can the tests detect an unexpected edit to a caller's input table? Can the engine run in a fresh process without test doubles when the real dependencies are installed?
 - Which checks used the real app and dependencies, which used recorded or synthetic replies, and which are still open?
 
-The one-output adapter stops writing the old tables, charts and notices. Inventory their consumers and any feedback paths before replacing the old registration. Display callbacks and CSV export are separate work.
+The one-output adapter stops writing the old tables, charts and notices. Inventory their consumers and any feedback paths before replacing the old registration. Display callbacks and CSV export are separate work. To rebuild the UI, keep a copy of the original callback alongside the reviewed engine, adapter and mapping. The visualization workflow needs both versions of the callback in separate input folders.
 
 The [full guide](Dash-Callback-Extraction-v3.md) includes the project worksheet, session budget rules, extraction order, dependency audit, test matrix, handoff and acceptance criteria.

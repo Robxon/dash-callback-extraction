@@ -34,7 +34,7 @@ flowchart LR
 
 ## Run a workflow with a coding agent
 
-1. **Choose a private workspace.** Clone or download the repository. Open either `calculation_extraction/` or `visualization_extraction/` as the agent's working directory. Every path in the chosen workflow is relative to that directory. Each has its own `input/`, `output/` and `review/`.
+1. **Choose a private workspace.** Clone or download the repository. Open either `calculation_extraction/` or `visualization_extraction/` as the agent's working directory. Every path in the chosen workflow is relative to that directory. Each workflow includes an `input/` directory. The agent creates `output/` during implementation and `review/<run>/` during independent review.
 2. **Copy one callback and its context.** For A, start with `input/callbacks.py`. For B, supply both `input/original/callbacks.py` and `input/extracted/engine.py`. Include available helpers, layout and sanitized reference runs. Preserve package structure.
 3. **Plan before editing.** Paste the first fenced block from the matching prompt into your agent. Adjust the settings in your message. Check the callback, dependencies, trigger rules, previous results, output mapping and planned tests.
 4. **Approve the scope.** Resolve open decisions, then paste the approval block from the same prompt. Use a fresh output directory. Review the generated files, tests and verification report.
@@ -57,7 +57,7 @@ After reviewing A, copy the following files into B's workspace. The paths in thi
 | `output/store_mapping.md` and any `trigger_mapping.md` | `input/evidence/` | Approved field and event mappings |
 | Sanitized inputs paired with original outputs | `input/evidence/` | Independent comparison cases |
 
-Keep the two `callbacks.py` files separate. Copy their dependencies with them. B can test readers against representative snapshots without a producer, but the live app still needs a callback that writes the store.
+If you have both `callbacks.py` files, keep them separate and copy their dependencies with them. Without a producer, B can test readers against representative snapshots. Live integration still requires a callback that writes to the store.
 
 ### Two independent choices
 
@@ -71,3 +71,7 @@ Read `review/<run>/report.md` and resolve every item under **Manual checks requi
 For B, compare `property_cases.csv` from both sessions and follow `output/integration.md` in a private test copy. Disable the old registration before enabling its replacement. Check duplicate writers, feedback loops, invalid inputs and recovery. Keep a rollback path.
 
 > **Keep application data private.** Use only material you are authorized to share with your agent. Local ignore rules help prevent accidental commits. They cannot protect tracked files, restrict agent access or transfer local files to remote workspaces. Check `git status` before publishing and keep secrets out of prompts and examples.
+
+## License
+
+Both workflows, their documentation and the examples are available under the [MIT License](LICENSE).

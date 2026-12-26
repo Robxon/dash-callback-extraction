@@ -116,6 +116,8 @@ Before accepting the result, check the following.
 - Can the tests detect an unexpected edit to a caller's input table? Can the engine run in a fresh process without test doubles when the real dependencies are installed?
 - Which checks used the real app and dependencies, which used recorded or synthetic replies, and which are still open?
 
-The one-output adapter stops writing the old tables, charts and notices. Inventory their consumers and any feedback paths before replacing the old registration. Display callbacks and CSV export are separate work. To rebuild the UI, keep a copy of the original callback alongside the reviewed engine, adapter and mapping. The visualization workflow needs both versions of the callback in separate input folders.
+The one-output adapter stops writing the old tables, charts and notices. Inventory their consumers and any feedback paths before replacing the old registration. Display callbacks and CSV export are separate work.
+
+For [visualization extraction](../visualization_extraction/README.md), copy the original callback to `input/original/` and the reviewed engine to `input/extracted/` inside `visualization_extraction/`. Include the store-writing adapter in `input/extracted/` when available and put the approved mapping in `input/evidence/`. Without the adapter, you can test rendering against representative snapshots, but live store updates remain unverified.
 
 The [full guide](Dash-Callback-Extraction-v3.md) includes the project worksheet, session budget rules, extraction order, dependency audit, test matrix, handoff and acceptance criteria.

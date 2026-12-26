@@ -71,6 +71,23 @@ def compare(grouped, events):
 
 
 class TestModes(unittest.TestCase):
+    def test_alert_startup_rejection_and_recovery(self):
+        from dash import no_update
+        from fields import valid_result
+        from producer import calculate
+        from render_callbacks import render_alert
+        from store_contract import rejection, success
+
+        result = calculate(2, 0)
+        valid = success(result, {"column_order": list(result)}, validate=valid_result)
+        first = rejection("Invalid A", valid, validate=valid_result)
+        second = rejection("Invalid B", first, validate=valid_result)
+
+        self.assertIs(render_alert(None), no_update)
+        self.assertEqual(render_alert(first), "Invalid A")
+        self.assertEqual(render_alert(second), "Invalid B")
+        self.assertEqual(render_alert(valid), "")
+
     def test_detect_all_property_regressions(self):
         import render_callbacks as readers
         # Alter one property function at a time in a disposable registration.
@@ -95,11 +112,14 @@ class TestModes(unittest.TestCase):
                 for grouped in (False, True):
                     rows = compare(grouped, True)
                     self.assertEqual({row[3] for row in rows if not row[10]}, {TARGETS[i]})
-        decode = readers._decode
-        def faulty_alert(value, events):
-            result, alert = decode(value, events)
-            return result, "Wrong" if value and value["status"] == "error" else alert
-        with patch.object(readers, "_decode", faulty_alert):
+        render_alert = readers.render_alert
+
+        def faulty_alert(event):
+            if event is not None and event["status"] == "error":
+                return "Wrong"
+            return render_alert(event)
+
+        with patch.object(readers, "render_alert", faulty_alert):
             for grouped in (False, True):
                 rows = compare(grouped, True)
                 self.assertEqual({row[3] for row in rows if not row[10]}, {ALERT})

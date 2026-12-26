@@ -58,19 +58,25 @@ _PROPERTIES = (
 )
 
 
+def render_alert(event):
+    """Render a validated events-v1 message, preserving the initial alert on startup."""
+    if event is None:
+        return no_update
+    return event["error_message"] if event["status"] == "error" else ""
+
+
 def _decode(value, events):
-    if value is None:
-        return None, no_update
     if not events:
         return value, no_update
+    if value is None:
+        return None, render_alert(None)
     try:
         event = read_event(value, validate=valid_result)
     except InvalidSnapshot:
         return None, "Invalid stored calculation. Recalculate."
-    if event["status"] == "error":
-        # In this in-memory live demo, retain the previous UI without rewriting it.
-        return None, event["error_message"]
-    return event["results"], ""
+    # On rejection keep the current UI even if the event retains a prior result.
+    snapshot = event["results"] if event["status"] == "success" else None
+    return snapshot, render_alert(event)
 
 
 def register_render_callbacks(app, *, grouped=False, events=False):
@@ -98,5 +104,5 @@ def register_render_callbacks(app, *, grouped=False, events=False):
         register_one(target, renderer)
     if events:
         @app.callback(targets[-1], source)
-        def render_alert(value):
+        def read_alert(value):
             return _decode(value, True)[1]

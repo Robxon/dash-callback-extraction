@@ -12,8 +12,8 @@ Ask about the session budget before launching any additional agent, model, revie
 
 > **Which session budget should I use for this application?**
 >
-> - **Current session only** — no additional sessions.
-> - **Additional sessions allowed** — please specify the allowed model and reasoning-effort pairs, maximum total number of additional sessions, maximum running at once, and any time, token or spending limit. Should I ask again before each launch?
+> - **Current session only** - no additional sessions.
+> - **Additional sessions allowed** - please specify the allowed model and reasoning-effort pairs, maximum total number of additional sessions, maximum running at once, and any time, token or spending limit. Should I ask again before each launch?
 >
 > **Which application and callback should I inspect?** Please point me to the project or repository, branch or version if relevant, and callback file, function name or a distinctive component ID. If you have an example scenario with trusted results, please point me to it too.
 

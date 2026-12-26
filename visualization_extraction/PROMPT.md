@@ -16,7 +16,7 @@ Put the original callback and the calculation function in the folders described 
 | Destination and registration | Keep the defaults or set a fresh directory, module name and the app's preferred registration convention. Resolve relative paths from `visualization_extraction/`, the directory containing this prompt. |
 | Session budget | Default is one session. If you want extra agents, state approved model and reasoning-effort pairs, total and simultaneous limits, spending ceiling and whether each launch needs approval. The independent reviewer is a separate chat you start yourself. |
 
-## First message — plan
+## First message - plan
 
 ```text
 DASH STORE RENDERERS
@@ -74,7 +74,7 @@ needed. Wait for my approval before making changes.
 
 If the agent needs more information, give it only approved project files or specific decisions. A missing event cannot be repaired by assigning a default. If you accept a limited conversion, list its exact boundaries. You can ask the agent to revise the plan before approval.
 
-## Second message — implement the approved scope
+## Second message - implement the approved scope
 
 Send this in the same chat after reviewing the plan. Replace the first line if you approved exceptions. Leave it unchanged for full scope.
 

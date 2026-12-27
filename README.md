@@ -24,21 +24,16 @@ The weekly orders dashboard shows the same table, chart and total in both versio
 
 ```mermaid
 flowchart TB
-    subgraph before["Before"]
-        I1["Inputs and state"]
-        subgraph callback["One Dash callback"]
-            C1["Calculate orders"] --> V1["Build all UI properties"]
-        end
-        I1 --> C1
-        V1 --> U1["Table, chart and total"]
-    end
     subgraph after["After"]
         I2["Inputs and state"] --> A["Dash adapter"]
-        A -->|calls| P["Python engine"]
-        P -->|returns results| A
+        A <-->|call and return| P["Python engine"]
         A -->|writes| S["dcc.Store"]
         S --> R["Rendering functions"]
         R --> U2["Table, chart and total"]
+    end
+    subgraph before["Before"]
+        I1["Inputs and state"] --> C["One callback calculates orders and builds the UI"]
+        C --> U1["Table, chart and total"]
     end
 ```
 

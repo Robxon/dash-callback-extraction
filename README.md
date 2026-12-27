@@ -1,5 +1,7 @@
 # Dash Callback Extraction
 
+[![Dash example tests](https://github.com/Robxon/dash-callback-extraction/actions/workflows/examples.yml/badge.svg?branch=main)](https://github.com/Robxon/dash-callback-extraction/actions/workflows/examples.yml)
+
 **Extract reusable Python calculations from a Plotly Dash callback, then rebuild the UI from a single `dcc.Store`.**
 
 A callback that returns table rows, a figure and a status message can be hard to test outside the browser. These two workflows guide an AI coding agent through separating those responsibilities while checking the result against the original application.
@@ -16,18 +18,23 @@ Each workflow includes a planning prompt, an implementation guide and an indepen
 
 **Try a demo first.** [Calculation history](calculation_extraction/example/README.md) uses only the Python standard library. [Weekly orders](visualization_extraction/example/README.md) runs a Dash app with an original and a split implementation. The examples use different data schemas. The April result from the first demo cannot feed the weekly dashboard.
 
-## How data flows after extraction
+## Before and after extraction
+
+The weekly orders dashboard shows the same table, chart and total in both versions. The split version lets you test the calculation in Python and check each UI property against a saved result.
 
 ```mermaid
-flowchart LR
-    A[Dash inputs and state] --> B[Adapter]
-    B -->|calls| C[Python calculation]
-    C -->|returns results| B
-    B -->|publishes| D[dcc.Store]
-    D --> E[Rendering functions]
-    E --> F[Table rows and columns]
-    E --> G[Chart and label]
-    E --> H[Alert if supported]
+flowchart TB
+    subgraph after["After"]
+        I2["Inputs and state"] --> A["Dash adapter"]
+        A <-->|call and return| P["Python engine"]
+        A -->|writes| S["dcc.Store"]
+        S --> R["Rendering functions"]
+        R --> U2["Table, chart and total"]
+    end
+    subgraph before["Before"]
+        I1["Inputs and state"] --> C["One callback calculates orders and builds the UI"]
+        C --> U1["Table, chart and total"]
+    end
 ```
 
 **A** keeps the original calculation order, helper calls and trigger behavior. You can call the engine from a script. **B** reads the published snapshot to reproduce the original UI without rerunning the calculation. It also works with an engine written independently of A.

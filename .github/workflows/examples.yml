@@ -1,0 +1,75 @@
+name: Dash examples
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dash-examples-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Prepare Python
+        run: |
+          python3 -m venv .venv
+          echo "$GITHUB_WORKSPACE/.venv/bin" >> "$GITHUB_PATH"
+
+      - name: Run calculation example and tests
+        working-directory: calculation_extraction
+        run: |
+          python --version
+          python example/adapter.py
+          python -m unittest discover -s example -v
+
+      - name: Run real Dash HTTP and callback tests
+        working-directory: visualization_extraction
+        run: |
+          python -m pip install -q -r example/requirements.txt
+          python -c 'import dash; print(dash.__version__)'
+          python -m unittest discover -s example -v
+
+      - name: Check all exported property comparisons
+        working-directory: visualization_extraction
+        run: |
+          python example/test_modes.py review/example/property_cases.csv
+          python - <<'PY'
+          import csv
+          with open('review/example/property_cases.csv') as source:
+              rows = list(csv.DictReader(source))
+          assert len(rows) == 162
+          assert all(r['effective_equal'] == 'True' and r['expected_action'] == r['observed_action'] for r in rows)
+          print('All 162 property comparisons passed')
+          PY
+
+      - name: Install Chromium and Playwright
+        run: |
+          python -m pip install -q playwright==1.66.0
+          python -m playwright install --only-shell chromium
+
+      - name: Check original and split apps in Chromium
+        working-directory: visualization_extraction
+        run: |
+          python example/browser_check.py review/example/browser.json
+          python - <<'PY'
+          import json
+          with open('review/example/browser.json') as source:
+              runs = json.load(source)
+          assert set(runs) == {'original', 'separate', 'grouped'}
+          for mode, phases in runs.items():
+              print(mode, sorted(phases))
+              if mode != 'original':
+                  assert {'delayed', 'lost_response', 'retry', 'restored'} <= phases.keys()
+          PY

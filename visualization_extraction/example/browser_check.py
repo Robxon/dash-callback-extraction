@@ -57,8 +57,8 @@ def exercise(browser, mode):
         else:
             change(control)
         page.wait_for_function("""([label, alert]) =>
-            document.querySelector('#total').innerText === label &&
-            document.querySelector('#error').innerText === alert &&
+            document.querySelector('#total')?.innerText === label &&
+            document.querySelector('#error')?.innerText === alert &&
             document.querySelectorAll('#orders-plot .main-svg text').length > 0""",
             arg=[label, alert])
         reached = time.perf_counter() - start
